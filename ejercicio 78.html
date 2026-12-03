@@ -1,0 +1,55 @@
+
+def contar_palabras(texto):
+    palabras = []
+    conteos = []
+
+    palabra_actual = ""
+
+    # Recorrer cada carácter del texto
+    for caracter in texto:
+
+        # Comprobar si es una letra o número
+        if caracter.isalnum():
+            palabra_actual += caracter.lower()
+
+        else:
+            # Guardar la palabra cuando encontramos un separador
+            if palabra_actual != "":
+                palabras.append(palabra_actual)
+                palabra_actual = ""
+
+    # Guardar la última palabra si existe
+    if palabra_actual != "":
+        palabras.append(palabra_actual)
+
+    # Contar las repeticiones manualmente
+    for palabra in palabras:
+        encontrada = False
+
+        for i in range(len(conteos)):
+            if conteos[i][0] == palabra:
+                conteos[i][1] += 1
+                encontrada = True
+                break
+
+        if not encontrada:
+            conteos.append([palabra, 1])
+
+    return conteos
+
+
+# Función principal
+def main():
+    print("CONTADOR DE PALABRAS")
+    texto = input("\nIngresa un texto: ")
+
+    resultados = contar_palabras(texto)
+
+    print("\n--- RECUENTO DE PALABRAS ---")
+
+    for resultado in resultados:
+        print(resultado[0], ":", resultado[1], "veces")
+
+
+if __name__ == "__main__":
+    main()
