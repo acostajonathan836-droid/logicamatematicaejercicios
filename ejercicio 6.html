@@ -1,48 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 06 · Calculadora de Aspect Ratio</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 28px;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: #080c16;
+      color: #f4f7ff;
+    }
+    .box {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 16px;
+      background: #111a2d;
+      border: 1px solid rgba(148,163,184,.2);
+    }
+    h2 { margin-top: 0; color: #28d7e5; }
+    label { display: block; margin-bottom: 8px; font-size: 14px; color: #9aa8bf; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,.3);
+      background: #080c16;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    button {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(100deg, #4778ff, #765cff);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .resultado {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0d1525;
+      border: 1px solid rgba(71,120,255,.3);
+      display: none;
+    }
+    .resultado p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Calculadora de Aspect Ratio</h2>
+    <label for="urlImagen">Ingresa la URL de una imagen:</label>
+    <input type="url" id="urlImagen" placeholder="https://ejemplo.com/imagen.jpg">
+    <button onclick="calcularAspectRatio()">Calcular Aspect Ratio</button>
 
-import requests
-from PIL import Image
-from io import BytesIO
-from math import gcd
+    <div class="resultado" id="resultado"></div>
+  </div>
 
-def calcular_aspect_ratio(url):
-    try:
-        # Descargar la imagen desde la URL
-        respuesta = requests.get(url, timeout=15)
-        respuesta.raise_for_status()
+  <script>
+    function gcd(a, b) {
+      return b === 0 ? a : gcd(b, a % b);
+    }
 
-        # Abrir la imagen
-        imagen = Image.open(BytesIO(respuesta.content))
+    function calcularAspectRatio() {
+      const url = document.getElementById("urlImagen").value.trim();
+      const caja = document.getElementById("resultado");
 
-        # Obtener ancho y alto
-        ancho, alto = imagen.size
+      if (!url) {
+        caja.style.display = "block";
+        caja.innerHTML = "<p style='color:#ff6b6b;'>Por favor ingresa una URL válida.</p>";
+        return;
+      }
 
-        # Calcular el máximo común divisor
-        divisor = gcd(ancho, alto)
+      caja.style.display = "block";
+      caja.innerHTML = "<p>Cargando imagen...</p>";
 
-        # Simplificar la relación de aspecto
-        ratio_ancho = ancho // divisor
-        ratio_alto = alto // divisor
+      const img = new Image();
+      img.onload = function () {
+        const ancho = img.naturalWidth;
+        const alto = img.naturalHeight;
+        const divisor = gcd(ancho, alto);
+        const ratioAncho = ancho / divisor;
+        const ratioAlto = alto / divisor;
 
-        # Mostrar resultados
-        print("\n--- RESULTADOS ---")
-        print(f"Ancho: {ancho} píxeles")
-        print(f"Alto: {alto} píxeles")
-        print(f"Aspect Ratio: {ratio_ancho}:{ratio_alto}")
-
-    except requests.exceptions.RequestException:
-        print("Error: No se pudo descargar la imagen.")
-    except Exception as e:
-        print(f"Error al procesar la imagen: {e}")
-
-
-# Función principal
-def main():
-    print("CALCULADORA DE ASPECT RATIO")
-    url = input("Ingresa la URL de la imagen: ")
-
-    calcular_aspect_ratio(url)
-
-
-# Ejecutar programa
-if __name__ == "__main__":
-    main()
+        caja.innerHTML = `
+          <p><strong>Ancho:</strong> ${ancho} píxeles</p>
+          <p><strong>Alto:</strong> ${alto} píxeles</p>
+          <p><strong>Aspect Ratio:</strong> ${ratioAncho}:${ratioAlto}</p>
+        `;
+      };
+      img.onerror = function () {
+        caja.innerHTML = "<p style='color:#ff6b6b;'>Error: No se pudo descargar o cargar la imagen desde esa URL.</p>";
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>
