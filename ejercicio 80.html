@@ -1,0 +1,40 @@
+
+import time
+
+def cuenta_atras(numero, segundos):
+
+    # Validar que sean enteros positivos
+    if type(numero) != int or type(segundos) != int:
+        print("Error: solamente se aceptan numeros enteros.")
+        return
+
+    if numero <= 0 or segundos <= 0:
+        print("Error: los numeros deben ser positivos.")
+        return
+
+    # Iniciar cuenta atras
+    while numero >= 0:
+
+        print(numero)
+
+        if numero == 0:
+            print("¡Cuenta atras finalizada!")
+            break
+
+        time.sleep(segundos)
+
+        numero -= 1
+
+
+# Funcion principal
+def main():
+    print("===== CUENTA ATRAS =====")
+
+    numero = int(input("Ingresa el numero inicial: "))
+    segundos = int(input("Ingresa los segundos entre cada cuenta: "))
+
+    cuenta_atras(numero, segundos)
+
+
+if __name__ == "__main__":
+    main()
