@@ -81,12 +81,12 @@ nav {
 }
 
 .hero {
-  min-height: 390px;
+  min-height: 360px;
   display: grid;
   grid-template-columns: 1.15fr .85fr;
   align-items: center;
   gap: 48px;
-  padding: 66px 0 54px;
+  padding: 58px 0 46px;
 }
 
 .eyebrow {
@@ -131,17 +131,17 @@ h1 span {
 }
 
 .button {
-  min-height: 47px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 19px;
+  padding: 0 18px;
   border-radius: 12px;
   text-decoration: none;
   font-weight: 800;
   cursor: pointer;
-  transition: .2s;
   border: 0;
+  font-size: 14px;
 }
 
 .button-primary {
@@ -150,15 +150,8 @@ h1 span {
   box-shadow: 0 12px 30px rgba(71,120,255,.25);
 }
 
-.button-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
-}
-
 .formula-card {
-  min-height: 255px;
-  position: relative;
-  overflow: hidden;
+  min-height: 240px;
   display: grid;
   place-items: center;
   border: 1px solid rgba(110,145,255,.24);
@@ -194,11 +187,11 @@ h1 span {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 18px;
-  padding-bottom: 68px;
+  padding-bottom: 42px;
 }
 
 .card {
-  min-height: 224px;
+  min-height: 215px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -206,17 +199,13 @@ h1 span {
   border-radius: 17px;
   background: linear-gradient(145deg,#141f35,#0d1525);
   color: white;
-  text-align: left;
-  cursor: pointer;
-  transition: .22s;
-  padding: 0;
-  font: inherit;
+  text-decoration: none;
+  transition: .2s;
 }
 
 .card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: rgba(71,120,255,.58);
-  box-shadow: 0 20px 45px rgba(0,0,0,.28);
 }
 
 .card-top {
@@ -226,11 +215,9 @@ h1 span {
 
 .card-content {
   flex: 1;
-  padding: 23px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
 }
 
 .exercise-number {
@@ -242,7 +229,7 @@ h1 span {
 }
 
 .card h3 {
-  margin: 14px 0 8px;
+  margin: 12px 0 8px;
   font-size: 20px;
 }
 
@@ -250,13 +237,12 @@ h1 span {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .card-footer {
-  width: 100%;
   margin-top: auto;
-  padding-top: 22px;
+  padding-top: 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -265,142 +251,66 @@ h1 span {
   font-weight: 850;
 }
 
-.arrow {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: rgba(71,120,255,.13);
-  color: #a9bdff;
-  font-size: 20px;
-}
-
-/* MODAL */
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  display: none;
-  padding: 22px;
-  background: rgba(2,5,12,.88);
-  backdrop-filter: blur(12px);
-}
-
-.modal.open {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-panel {
-  width: min(820px,100%);
-  max-height: 92vh;
+/* SOLUCIONES RESUELTAS */
+.solutions {
+  padding-bottom: 72px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid rgba(130,158,220,.28);
-  border-radius: 20px;
-  background: #0d1525;
+  gap: 20px;
 }
 
-.modal-head {
-  min-height: 64px;
+.sol-card {
+  scroll-margin-top: 90px;
+  padding: 24px;
+  border-radius: 18px;
+  background: #111a2d;
+  border: 1px solid rgba(148,163,184,.22);
+}
+
+.sol-card:target {
+  border-color: #28d7e5;
+  box-shadow: 0 0 0 2px rgba(40,215,229,.25);
+}
+
+.sol-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 18px;
-  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  margin-bottom: 12px;
 }
 
-.modal-title {
-  font-weight: 850;
-  font-size: 17px;
-}
-
-.icon-button {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: rgba(255,255,255,.06);
-  color: white;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.modal-body {
-  padding: 24px;
-  overflow-y: auto;
-}
-
-.panel-box {
-  padding: 22px;
-  border-radius: 16px;
-  background: #111a2d;
-  border: 1px solid rgba(148,163,184,.2);
-}
-
-.panel-box h2 {
-  margin: 0 0 8px;
+.sol-header h3 {
+  margin: 0;
   color: #28d7e5;
   font-size: 21px;
 }
 
-.panel-box .desc {
-  margin: 0 0 16px;
-  color: #9aa8bf;
-  font-size: 14px;
-}
-
-.panel-box label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 13px;
-  color: #cbd5e1;
-  font-weight: 600;
-}
-
-.panel-box input,
-.panel-box textarea {
-  width: 100%;
-  padding: 11px 13px;
-  border-radius: 10px;
-  border: 1px solid rgba(148,163,184,.3);
-  background: #080c16;
-  color: #fff;
-  font-family: inherit;
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-.panel-box textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.res-box {
-  margin-top: 16px;
-  padding: 14px;
+.resuelto-box {
+  margin: 14px 0;
+  padding: 16px;
   border-radius: 12px;
   background: #080c16;
   border: 1px solid rgba(71,120,255,.35);
-  display: none;
 }
 
-.num-big {
-  font-size: 42px;
-  font-weight: 900;
-  color: #28d7e5;
-  text-align: center;
-  margin: 8px 0;
+.resuelto-box p {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+pre {
+  margin: 12px 0 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #060911;
+  border: 1px solid var(--line);
+  color: #e2e8f0;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 footer {
@@ -408,7 +318,7 @@ footer {
 }
 
 .footer-inner {
-  min-height: 88px;
+  min-height: 84px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -418,18 +328,16 @@ footer {
 }
 
 @media(max-width:820px) {
-  .hero { grid-template-columns: 1fr; padding-top: 48px; }
+  .hero { grid-template-columns: 1fr; padding-top: 42px; }
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
 @media(max-width:560px) {
   .container { width: calc(100% - 28px); }
   .nav-link { display: none; }
-  .hero { padding: 42px 0; }
-  h1 { font-size: 45px; }
-  .grid, .grid-2 { grid-template-columns: 1fr; }
+  h1 { font-size: 44px; }
+  .grid { grid-template-columns: 1fr; }
   .footer-inner { flex-direction: column; justify-content: center; text-align: center; }
-  .modal { padding: 8px; }
 }
 </style>
 </head>
@@ -453,11 +361,10 @@ footer {
       <div class="eyebrow">Aprende · Practica · Domina</div>
       <h1>Lógica <span>Matemática</span></h1>
       <p class="hero-copy">
-        Pon a prueba tu razonamiento. Explora los ejercicios,
-        responde las actividades y practica lógica proposicional
-        desde un solo lugar.
+        Pon a prueba tu razonamiento. Haz clic en cualquier ejercicio
+        para ver su planteamiento, ejemplo resuelto y código.
       </p>
-      <a class="button button-primary" href="#ejercicios">Comenzar ahora →</a>
+      <a class="button button-primary" href="#ejercicios">Ver ejercicios resueltos →</a>
     </div>
 
     <div class="formula-card">
@@ -468,70 +375,236 @@ footer {
   <section id="ejercicios">
     <div class="section-heading">
       <h2>Ejercicios disponibles</h2>
-      <span class="count">6 actividades</span>
+      <span class="count">6 problemas resueltos</span>
     </div>
 
     <div class="grid">
-      <button type="button" class="card" onclick="abrirModal('ej6', 'Ejercicio 06 · Calculadora de Aspect Ratio')">
+      <a class="card" href="#sol-ej6">
         <span class="card-top"></span>
         <span class="card-content">
           <span class="exercise-number">Ejercicio 06</span>
           <h3>Aspect Ratio</h3>
-          <p>Calcula ancho, alto y relación de aspecto simplificada de una imagen desde su URL.</p>
-          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+          <p>Calcula ancho, alto y relación de aspecto simplificada de una imagen.</p>
+          <span class="card-footer"><span>Ver resuelto</span><span>↓</span></span>
         </span>
-      </button>
+      </a>
 
-      <button type="button" class="card" onclick="abrirModal('ej7', 'Ejercicio 07 · Invertir una cadena')">
+      <a class="card" href="#sol-ej7">
         <span class="card-top"></span>
         <span class="card-content">
           <span class="exercise-number">Ejercicio 07</span>
           <h3>Invertir cadena</h3>
-          <p>Ingresa una frase y obtén la cadena invertida carácter por carácter.</p>
-          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+          <p>Invierte una frase recorriéndola desde el último carácter hasta el primero.</p>
+          <span class="card-footer"><span>Ver resuelto</span><span>↓</span></span>
         </span>
-      </button>
+      </a>
 
-      <button type="button" class="card" onclick="abrirModal('ej8', 'Ejercicio 08 · Contador de palabras')">
+      <a class="card" href="#sol-ej8">
         <span class="card-top"></span>
         <span class="card-content">
           <span class="exercise-number">Ejercicio 08</span>
           <h3>Contador de palabras</h3>
-          <p>Analiza un texto y cuenta cuántas veces se repite cada palabra.</p>
-          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+          <p>Separa palabras y cuenta cuántas veces se repite cada una.</p>
+          <span class="card-footer"><span>Ver resuelto</span><span>↓</span></span>
         </span>
-      </button>
+      </a>
 
-      <button type="button" class="card" onclick="abrirModal('ej80', 'Ejercicio 80 · Cuenta atrás')">
+      <a class="card" href="#sol-ej80">
         <span class="card-top"></span>
         <span class="card-content">
           <span class="exercise-number">Ejercicio 80</span>
           <h3>Cuenta atrás</h3>
-          <p>Ejecuta un temporizador regresivo desde un número inicial con intervalo en segundos.</p>
-          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+          <p>Temporizador regresivo validando enteros positivos e intervalo en segundos.</p>
+          <span class="card-footer"><span>Ver resuelto</span><span>↓</span></span>
         </span>
-      </button>
+      </a>
 
-      <button type="button" class="card" onclick="abrirModal('ej9', 'Ejercicio 09 · Conversor de Decimal a Binario')">
+      <a class="card" href="#sol-ej9">
         <span class="card-top"></span>
         <span class="card-content">
           <span class="exercise-number">Ejercicio 09</span>
           <h3>Decimal a Binario</h3>
-          <p>Convierte números enteros positivos de decimal a binario mediante divisiones entre 2.</p>
-          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+          <p>Convierte números enteros positivos a binario con divisiones entre 2.</p>
+          <span class="card-footer"><span>Ver resuelto</span><span>↓</span></span>
         </span>
-      </button>
+      </a>
 
-      <button type="button" class="card" onclick="abrirModal('ej10', 'Ejercicio 10 · Traductor de Código Morse')">
+      <a class="card" href="#sol-ej10">
         <span class="card-top"></span>
         <span class="card-content">
           <span class="exercise-number">Ejercicio 10</span>
           <h3>Traductor Morse</h3>
           <p>Detecta automáticamente texto o código Morse y realiza la conversión.</p>
-          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+          <span class="card-footer"><span>Ver resuelto</span><span>↓</span></span>
         </span>
-      </button>
+      </a>
     </div>
+  </section>
+
+  <section class="solutions" id="soluciones">
+
+    <!-- EJERCICIO 06 -->
+    <article class="sol-card" id="sol-ej6">
+      <div class="sol-header">
+        <h3>Ejercicio 06 · Calculadora de Aspect Ratio</h3>
+        <a class="button button-primary" href="#ejercicios">↑ Volver arriba</a>
+      </div>
+      <div class="resuelto-box">
+        <p><strong>Problema resuelto (Ejemplo):</strong> Imagen de <code>1920 × 1080</code> píxeles.</p>
+        <p><strong>Cálculo:</strong> <code>mcd(1920, 1080) = 120</code> → Ancho: <code>1920 / 120 = 16</code>, Alto: <code>1080 / 120 = 9</code>.</p>
+        <p><strong>Resultado:</strong> Ancho: 1920 px | Alto: 1080 px | Aspect Ratio: <strong>16:9</strong>.</p>
+      </div>
+      <pre>from math import gcd
+
+def calcular_aspect_ratio(ancho, alto):
+    divisor = gcd(ancho, alto)
+    return ancho // divisor, alto // divisor
+
+print(calcular_aspect_ratio(1920, 1080))  # (16, 9)</pre>
+    </article>
+
+    <!-- EJERCICIO 07 -->
+    <article class="sol-card" id="sol-ej7">
+      <div class="sol-header">
+        <h3>Ejercicio 07 · Invertir una cadena</h3>
+        <a class="button button-primary" href="#ejercicios">↑ Volver arriba</a>
+      </div>
+      <div class="resuelto-box">
+        <p><strong>Problema resuelto (Ejemplo):</strong> Entrada <code>"Hola mundo"</code>.</p>
+        <p><strong>Resultado:</strong> Cadena invertida: <strong>"odnum aloH"</strong>.</p>
+      </div>
+      <pre>def invertir_cadena(texto):
+    invertida = ""
+    for i in range(len(texto) - 1, -1, -1):
+        invertida += texto[i]
+    return invertida
+
+print(invertir_cadena("Hola mundo"))  # odnum aloH</pre>
+    </article>
+
+    <!-- EJERCICIO 08 -->
+    <article class="sol-card" id="sol-ej8">
+      <div class="sol-header">
+        <h3>Ejercicio 08 · Contador de palabras</h3>
+        <a class="button button-primary" href="#ejercicios">↑ Volver arriba</a>
+      </div>
+      <div class="resuelto-box">
+        <p><strong>Problema resuelto (Ejemplo):</strong> Entrada <code>"Sol, luna y sol."</code>.</p>
+        <p><strong>Resultado:</strong> <code>sol : 2 veces</code>, <code>luna : 1 vez</code>, <code>y : 1 vez</code>.</p>
+      </div>
+      <pre>def contar_palabras(texto):
+    palabras = []
+    conteos = []
+    palabra_actual = ""
+
+    for caracter in texto:
+        if caracter.isalnum():
+            palabra_actual += caracter.lower()
+        elif palabra_actual != "":
+            palabras.append(palabra_actual)
+            palabra_actual = ""
+
+    if palabra_actual != "":
+        palabras.append(palabra_actual)
+
+    for palabra in palabras:
+        encontrada = False
+        for i in range(len(conteos)):
+            if conteos[i][0] == palabra:
+                conteos[i][1] += 1
+                encontrada = True
+                break
+        if not encontrada:
+            conteos.append([palabra, 1])
+
+    return conteos</pre>
+    </article>
+
+    <!-- EJERCICIO 80 -->
+    <article class="sol-card" id="sol-ej80">
+      <div class="sol-header">
+        <h3>Ejercicio 80 · Cuenta atrás</h3>
+        <a class="button button-primary" href="#ejercicios">↑ Volver arriba</a>
+      </div>
+      <div class="resuelto-box">
+        <p><strong>Problema resuelto (Ejemplo):</strong> Número inicial <code>3</code>, intervalo <code>1</code> segundo.</p>
+        <p><strong>Resultado:</strong> <code>3 → 2 → 1 → 0 → ¡Cuenta atrás finalizada!</code></p>
+      </div>
+      <pre>import time
+
+def cuenta_atras(numero, segundos):
+    if type(numero) != int or type(segundos) != int:
+        print("Error: solamente se aceptan numeros enteros.")
+        return
+    if numero &lt;= 0 or segundos &lt;= 0:
+        print("Error: los numeros deben ser positivos.")
+        return
+
+    while numero &gt;= 0:
+        print(numero)
+        if numero == 0:
+            print("¡Cuenta atras finalizada!")
+            break
+        time.sleep(segundos)
+        numero -= 1</pre>
+    </article>
+
+    <!-- EJERCICIO 09 -->
+    <article class="sol-card" id="sol-ej9">
+      <div class="sol-header">
+        <h3>Ejercicio 09 · Conversor de Decimal a Binario</h3>
+        <a class="button button-primary" href="#ejercicios">↑ Volver arriba</a>
+      </div>
+      <div class="resuelto-box">
+        <p><strong>Problema resuelto (Ejemplo):</strong> Número decimal <code>13</code>.</p>
+        <p><strong>Divisiones entre 2:</strong> 13→residuo 1, 6→residuo 0, 3→residuo 1, 1→residuo 1.</p>
+        <p><strong>Resultado:</strong> Binario <strong><code>1101</code></strong>.</p>
+      </div>
+      <pre>def decimal_a_binario(numero):
+    if numero == 0:
+        return "0"
+    binario = ""
+    while numero &gt; 0:
+        residuo = numero % 2
+        binario = str(residuo) + binario
+        numero = numero // 2
+    return binario
+
+print(decimal_a_binario(13))  # 1101</pre>
+    </article>
+
+    <!-- EJERCICIO 10 -->
+    <article class="sol-card" id="sol-ej10">
+      <div class="sol-header">
+        <h3>Ejercicio 10 · Traductor de Código Morse</h3>
+        <a class="button button-primary" href="#ejercicios">↑ Volver arriba</a>
+      </div>
+      <div class="resuelto-box">
+        <p><strong>Problema resuelto (Ejemplo 1):</strong> Texto <code>"HOLA"</code> → Morse: <strong><code>.... --- .-.. .-</code></strong>.</p>
+        <p><strong>Problema resuelto (Ejemplo 2):</strong> Morse <code>".... --- .-.. .-"</code> → Texto: <strong><code>HOLA</code></strong>.</p>
+      </div>
+      <pre>morse = {
+    "A": ".-", "B": "-...", "C": "-.-.", "D": "-..", "E": ".", "F": "..-.",
+    "G": "--.", "H": "....", "I": "..", "J": ".---", "K": "-.-", "L": ".-..",
+    "M": "--", "N": "-.", "O": "---", "P": ".--.", "Q": "--.-", "R": ".-.",
+    "S": "...", "T": "-", "U": "..-", "V": "...-", "W": ".--", "X": "-..-",
+    "Y": "-.--", "Z": "--..", "0": "-----", "1": ".----", "2": "..---",
+    "3": "...--", "4": "....-", "5": ".....", "6": "-....", "7": "--...",
+    "8": "---..", "9": "----."
+}
+
+def convertir_a_morse(texto):
+    resultado = []
+    for ch in texto.upper():
+        if ch == " ":
+            resultado.append("/")
+        elif ch == "Ñ":
+            resultado.append("--.--")
+        elif ch in morse:
+            resultado.append(morse[ch])
+    return " ".join(resultado)</pre>
+    </article>
+
   </section>
 
 </main>
@@ -542,359 +615,6 @@ footer {
     <span>Un espacio para practicar y fortalecer el razonamiento lógico.</span>
   </div>
 </footer>
-
-<div class="modal" id="modalBox" onclick="cerrarFondo(event)">
-  <div class="modal-panel">
-    <div class="modal-head">
-      <div class="modal-title" id="modalTitulo">Ejercicio</div>
-      <button type="button" class="icon-button" onclick="cerrarModal()">×</button>
-    </div>
-    <div class="modal-body" id="modalCuerpo"></div>
-  </div>
-</div>
-
-<script>
-var intervaloCuenta = null;
-
-function esc(s) {
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-}
-
-function cerrarModal() {
-  if (intervaloCuenta) {
-    clearInterval(intervaloCuenta);
-    intervaloCuenta = null;
-  }
-  document.getElementById("modalBox").classList.remove("open");
-  document.body.style.overflow = "";
-}
-
-function cerrarFondo(e) {
-  if (e.target && e.target.id === "modalBox") {
-    cerrarModal();
-  }
-}
-
-function abrirModal(clave, titulo) {
-  if (intervaloCuenta) {
-    clearInterval(intervaloCuenta);
-    intervaloCuenta = null;
-  }
-  document.getElementById("modalTitulo").textContent = titulo;
-  var cuerpo = document.getElementById("modalCuerpo");
-
-  if (clave === "ej6") {
-    cuerpo.innerHTML =
-      "<div class='panel-box'>" +
-      "<h2>Calculadora de Aspect Ratio</h2>" +
-      "<p class='desc'>Ingresa la URL de una imagen para calcular ancho, alto y relación de aspecto.</p>" +
-      "<label>URL de la imagen:</label>" +
-      "<input type='url' id='inUrl' placeholder='https://ejemplo.com/imagen.jpg'>" +
-      "<button type='button' class='button button-primary' onclick='runEj6()'>Calcular Aspect Ratio</button>" +
-      "<div class='res-box' id='outEj6'></div>" +
-      "</div>";
-  } else if (clave === "ej7") {
-    cuerpo.innerHTML =
-      "<div class='panel-box'>" +
-      "<h2>Programa para Invertir una Cadena</h2>" +
-      "<p class='desc'>Recorre la frase desde el último carácter hasta el primero.</p>" +
-      "<label>Ingresa una frase:</label>" +
-      "<input type='text' id='inEj7' placeholder='Escribe una frase...'>" +
-      "<button type='button' class='button button-primary' onclick='runEj7()'>Invertir cadena</button>" +
-      "<div class='res-box' id='outEj7'></div>" +
-      "</div>";
-  } else if (clave === "ej8") {
-    cuerpo.innerHTML =
-      "<div class='panel-box'>" +
-      "<h2>Contador de Palabras</h2>" +
-      "<p class='desc'>Separa palabras y cuenta cuántas veces se repite cada una.</p>" +
-      "<label>Ingresa un texto:</label>" +
-      "<textarea id='inEj8' placeholder='Escribe un texto...'></textarea>" +
-      "<button type='button' class='button button-primary' onclick='runEj8()'>Contar palabras</button>" +
-      "<div class='res-box' id='outEj8'></div>" +
-      "</div>";
-  } else if (clave === "ej80") {
-    cuerpo.innerHTML =
-      "<div class='panel-box'>" +
-      "<h2>Cuenta Atrás</h2>" +
-      "<p class='desc'>Ingresa números enteros positivos para iniciar la cuenta regresiva.</p>" +
-      "<div class='grid-2'>" +
-      "<div><label>Número inicial:</label><input type='number' id='inNum80' min='1' step='1' placeholder='Ej. 5'></div>" +
-      "<div><label>Segundos por paso:</label><input type='number' id='inSeg80' min='1' step='1' placeholder='Ej. 1'></div>" +
-      "</div>" +
-      "<button type='button' class='button button-primary' onclick='runEj80()'>Iniciar cuenta atrás</button>" +
-      "<div class='res-box' id='outEj80'></div>" +
-      "</div>";
-  } else if (clave === "ej9") {
-    cuerpo.innerHTML =
-      "<div class='panel-box'>" +
-      "<h2>Conversor de Decimal a Binario</h2>" +
-      "<p class='desc'>Convierte un número decimal positivo a binario mediante divisiones entre 2.</p>" +
-      "<label>Ingresa un número decimal:</label>" +
-      "<input type='number' id='inEj9' step='1' placeholder='Ej. 42'>" +
-      "<button type='button' class='button button-primary' onclick='runEj9()'>Convertir a binario</button>" +
-      "<div class='res-box' id='outEj9'></div>" +
-      "</div>";
-  } else if (clave === "ej10") {
-    cuerpo.innerHTML =
-      "<div class='panel-box'>" +
-      "<h2>Traductor de Código Morse</h2>" +
-      "<p class='desc'>Detecta automáticamente texto o Morse (separa palabras en Morse con dos espacios).</p>" +
-      "<label>Escribe texto o código Morse:</label>" +
-      "<textarea id='inEj10' placeholder='Ej. HOLA MUNDO  o  .... --- .-.. .-  -- ..- -. -.. ---'></textarea>" +
-      "<button type='button' class='button button-primary' onclick='runEj10()'>Detectar y convertir</button>" +
-      "<div class='res-box' id='outEj10'></div>" +
-      "</div>";
-  }
-
-  document.getElementById("modalBox").classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function mcd(a, b) {
-  while (b !== 0) {
-    var t = b;
-    b = a % b;
-    a = t;
-  }
-  return a;
-}
-
-function runEj6() {
-  var url = document.getElementById("inUrl").value.trim();
-  var out = document.getElementById("outEj6");
-  out.style.display = "block";
-  if (!url) {
-    out.innerHTML = "<p style='color:#ff6b6b;margin:0;'>Ingresa una URL válida.</p>";
-    return;
-  }
-  out.innerHTML = "<p style='margin:0;'>Cargando imagen...</p>";
-  var img = new Image();
-  img.onload = function() {
-    var w = img.naturalWidth;
-    var h = img.naturalHeight;
-    var d = mcd(w, h);
-    out.innerHTML =
-      "<p style='margin:4px 0;'><strong>Ancho:</strong> " + w + " píxeles</p>" +
-      "<p style='margin:4px 0;'><strong>Alto:</strong> " + h + " píxeles</p>" +
-      "<p style='margin:4px 0;'><strong>Aspect Ratio:</strong> " + Math.floor(w / d) + ":" + Math.floor(h / d) + "</p>";
-  };
-  img.onerror = function() {
-    out.innerHTML = "<p style='color:#ff6b6b;margin:0;'>No se pudo cargar la imagen desde esa URL.</p>";
-  };
-  img.src = url;
-}
-
-function runEj7() {
-  var txt = document.getElementById("inEj7").value;
-  var out = document.getElementById("outEj7");
-  out.style.display = "block";
-  if (!txt) {
-    out.innerHTML = "<p style='color:#ff6b6b;margin:0;'>Ingresa una frase.</p>";
-    return;
-  }
-  var inv = "";
-  for (var i = txt.length - 1; i >= 0; i--) {
-    inv += txt[i];
-  }
-  out.innerHTML =
-    "<p style='margin:4px 0;'><strong>Cadena original:</strong> " + esc(txt) + "</p>" +
-    "<p style='margin:4px 0;'><strong>Cadena invertida:</strong> " + esc(inv) + "</p>";
-}
-
-function esAlfaNum(c) {
-  var code = c.charCodeAt(0);
-  return (code >= 48 && code <= 57) ||
-         (code >= 65 && code <= 90) ||
-         (code >= 97 && code <= 122) ||
-         "áéíóúüñÁÉÍÓÚÜÑ".indexOf(c) !== -1;
-}
-
-function runEj8() {
-  var txt = document.getElementById("inEj8").value;
-  var out = document.getElementById("outEj8");
-  out.style.display = "block";
-
-  var palabras = [];
-  var actual = "";
-  for (var i = 0; i < txt.length; i++) {
-    if (esAlfaNum(txt[i])) {
-      actual += txt[i].toLowerCase();
-    } else if (actual !== "") {
-      palabras.push(actual);
-      actual = "";
-    }
-  }
-  if (actual !== "") palabras.push(actual);
-
-  if (palabras.length === 0) {
-    out.innerHTML = "<p style='color:#ff6b6b;margin:0;'>No se encontraron palabras.</p>";
-    return;
-  }
-
-  var conteos = [];
-  for (var j = 0; j < palabras.length; j++) {
-    var p = palabras[j];
-    var hallada = false;
-    for (var k = 0; k < conteos.length; k++) {
-      if (conteos[k][0] === p) {
-        conteos[k][1]++;
-        hallada = true;
-        break;
-      }
-    }
-    if (!hallada) conteos.push([p, 1]);
-  }
-
-  var html = "<p style='margin:0 0 8px;'><strong>--- RECUENTO DE PALABRAS ---</strong></p><ul style='margin:0;padding-left:20px;'>";
-  for (var m = 0; m < conteos.length; m++) {
-    html += "<li><strong>" + esc(conteos[m][0]) + "</strong> : " + conteos[m][1] + " veces</li>";
-  }
-  html += "</ul>";
-  out.innerHTML = html;
-}
-
-function runEj80() {
-  if (intervaloCuenta) {
-    clearInterval(intervaloCuenta);
-    intervaloCuenta = null;
-  }
-  var v1 = document.getElementById("inNum80").value.trim();
-  var v2 = document.getElementById("inSeg80").value.trim();
-  var out = document.getElementById("outEj80");
-  out.style.display = "block";
-
-  var n1 = Number(v1);
-  var n2 = Number(v2);
-
-  if (!v1 || !v2 || !Number.isInteger(n1) || !Number.isInteger(n2)) {
-    out.innerHTML = "<p style='color:#ff6b6b;margin:0;'>Error: solamente se aceptan números enteros.</p>";
-    return;
-  }
-  if (n1 <= 0 || n2 <= 0) {
-    out.innerHTML = "<p style='color:#ff6b6b;margin:0;'>Error: los números deben ser positivos.</p>";
-    return;
-  }
-
-  var cur = n1;
-  out.innerHTML = "<div class='num-big'>" + cur + "</div><p style='text-align:center;margin:0;color:#9aa8bf;'>Intervalo: " + n2 + " s</p>";
-
-  intervaloCuenta = setInterval(function() {
-    cur--;
-    if (cur > 0) {
-      out.innerHTML = "<div class='num-big'>" + cur + "</div><p style='text-align:center;margin:0;color:#9aa8bf;'>Intervalo: " + n2 + " s</p>";
-    } else {
-      clearInterval(intervaloCuenta);
-      intervaloCuenta = null;
-      out.innerHTML = "<div class='num-big'>0</div><p style='text-align:center;margin:0;color:#28d7e5;font-weight:700;'>¡Cuenta atrás finalizada!</p>";
-    }
-  }, n2 * 1000);
-}
-
-function runEj9() {
-  var v = document.getElementById("inEj9").value.trim();
-  var out = document.getElementById("outEj9");
-  out.style.display = "block";
-  var num = Number(v);
-
-  if (v === "" || !Number.isInteger(num)) {
-    out.innerHTML = "<p style='color:#ff6b6b;margin:0;'>Ingresa un número entero válido.</p>";
-    return;
-  }
-  if (num < 0) {
-    out.innerHTML = "<p style='color:#ff6b6b;margin:0;'>Ingresa un número positivo.</p>";
-    return;
-  }
-  if (num === 0) {
-    out.innerHTML = "<p style='margin:4px 0;'><strong>Número decimal:</strong> 0</p><p style='margin:4px 0;'><strong>Número binario:</strong> 0</p>";
-    return;
-  }
-  var temp = num;
-  var bin = "";
-  while (temp > 0) {
-    bin = String(temp % 2) + bin;
-    temp = Math.floor(temp / 2);
-  }
-  out.innerHTML =
-    "<p style='margin:4px 0;'><strong>Número decimal:</strong> " + num + "</p>" +
-    "<p style='margin:4px 0;'><strong>Número binario:</strong> " + bin + "</p>";
-}
-
-function runEj10() {
-  var entrada = document.getElementById("inEj10").value;
-  var out = document.getElementById("outEj10");
-  out.style.display = "block";
-
-  if (!entrada.trim()) {
-    out.innerHTML = "<p style='color:#ff6b6b;margin:0;'>Escribe un texto o código Morse.</p>";
-    return;
-  }
-
-  var morse = {
-    "A":".-","B":"-...","C":"-.-.","D":"-..","E":".","F":"..-.","G":"--.","H":"....","I":"..","J":".---",
-    "K":"-.-","L":".-..","M":"--","N":"-.","O":"---","P":".--.","Q":"--.-","R":".-.","S":"...","T":"-",
-    "U":"..-","V":"...-","W":".--","X":"-..-","Y":"-.--","Z":"--..",
-    "0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....",
-    "6":"-....","7":"--...","8":"---..","9":"----.",
-    ".":".-.-.-",",":"--..--","?":"..--..","'":".----.","-":"-....-","/":"-..-.",
-    "(":"-.--.",")":"-.--.-","\"":".-..-.", "=":"-...-","+":".-.-.",":":"---...",";":"-.-.-.","!":"-.-.--","&":".-..."
-  };
-
-  var inv = {};
-  for (var k in morse) inv[morse[k]] = k;
-
-  var esMorse = true;
-  var tienePuntoRaya = false;
-  for (var i = 0; i < entrada.length; i++) {
-    var c = entrada[i];
-    if (".-— ".indexOf(c) === -1) {
-      esMorse = false;
-      break;
-    }
-    if (".-—".indexOf(c) !== -1) tienePuntoRaya = true;
-  }
-
-  if (esMorse && tienePuntoRaya) {
-    var limpio = entrada.replace(/—/g, "-");
-    var palabrasM = limpio.trim().split("  ");
-    var textoRes = "";
-    for (var p = 0; p < palabrasM.length; p++) {
-      var letrasM = palabrasM[p].split(" ");
-      for (var l = 0; l < letrasM.length; l++) {
-        var sym = letrasM[l];
-        if (!sym) continue;
-        if (sym in inv) textoRes += inv[sym];
-        else if (sym === "--.--") textoRes += "Ñ";
-        else textoRes += "?";
-      }
-      textoRes += " ";
-    }
-    out.innerHTML =
-      "<p style='margin:4px 0;color:#28d7e5;'><strong>Tipo detectado: Código Morse</strong></p>" +
-      "<p style='margin:4px 0;'><strong>Texto convertido:</strong> " + esc(textoRes.trim()) + "</p>";
-  } else {
-    var palabrasT = entrada.toUpperCase().split(" ");
-    var morseRes = "";
-    for (var pt = 0; pt < palabrasT.length; pt++) {
-      var arr = [];
-      for (var lt = 0; lt < palabrasT[pt].length; lt++) {
-        var ch = palabrasT[pt][lt];
-        if (ch in morse) arr.push(morse[ch]);
-        else if (ch === "Ñ") arr.push("--.--");
-        else arr.push("?");
-      }
-      morseRes += arr.join(" ") + "  ";
-    }
-    out.innerHTML =
-      "<p style='margin:4px 0;color:#28d7e5;'><strong>Tipo detectado: Texto</strong></p>" +
-      "<p style='margin:4px 0;'><strong>Código Morse:</strong> " + esc(morseRes.trim()) + "</p>";
-  }
-}
-
-document.addEventListener("keydown", function(e) {
-  if (e.key === "Escape") cerrarModal();
-});
-</script>
 
 </body>
 </html>
