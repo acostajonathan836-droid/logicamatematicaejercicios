@@ -42,8 +42,6 @@ body {
   margin: auto;
 }
 
-/* NAVEGACIÓN */
-
 header {
   position: sticky;
   top: 0;
@@ -86,8 +84,6 @@ nav {
   font-size: 14px;
   font-weight: 700;
 }
-
-/* PORTADA */
 
 .hero {
   min-height: 390px;
@@ -179,8 +175,6 @@ h1 span {
   color: #eaf0ff;
   font: italic clamp(32px,4.5vw,58px) Georgia,serif;
 }
-
-/* EJERCICIOS */
 
 .section-heading {
   display: flex;
@@ -285,8 +279,6 @@ h1 span {
   font-size: 20px;
 }
 
-/* VENTANA DE EJERCICIOS */
-
 .modal {
   position: fixed;
   inset: 0;
@@ -359,8 +351,6 @@ h1 span {
   font-size: 11px;
 }
 
-/* PIE DE PÁGINA */
-
 footer {
   border-top: 1px solid var(--line);
 }
@@ -375,7 +365,389 @@ footer {
   font-size: 13px;
 }
 
-/* RESPONSIVE */
-
 @media(max-width:820px) {
-  .hero {
+  .hero { grid-template-columns: 1fr; padding-top: 48px; }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:560px) {
+  .container { width: calc(100% - 28px); }
+  .nav-link { display: none; }
+  .hero { padding: 42px 0; }
+  h1 { font-size: 45px; }
+  .grid { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; justify-content: center; text-align: center; }
+  .modal { padding: 8px; }
+  .modal-panel { height: 96vh; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a class="brand" href="#inicio">
+      <span class="brand-mark">¬</span>
+      <span>Academia de Lógica</span>
+    </a>
+    <a class="nav-link" href="#ejercicios">
+      Explorar ejercicios ↓
+    </a>
+  </nav>
+</header>
+
+<main id="inicio" class="container">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Aprende · Practica · Domina</div>
+      <h1>Lógica <span>Matemática</span></h1>
+      <p class="hero-copy">
+        Pon a prueba tu razonamiento. Explora los ejercicios,
+        responde las actividades y practica lógica proposicional
+        desde un solo lugar.
+      </p>
+      <a class="button button-primary" href="#ejercicios">
+        Comenzar ahora →
+      </a>
+    </div>
+
+    <div class="formula-card">
+      <div class="formula">(p ∧ q) → ¬r</div>
+    </div>
+  </section>
+
+  <section id="ejercicios">
+    <div class="section-heading">
+      <h2>Ejercicios disponibles</h2>
+      <span class="count">6 actividades</span>
+    </div>
+
+    <div class="grid">
+      <button class="card" data-key="ej6" data-title="Ejercicio 06 · Calculadora de Aspect Ratio">
+        <span class="card-top"></span>
+        <span class="card-content">
+          <span class="exercise-number">Ejercicio 06</span>
+          <h3>Aspect Ratio</h3>
+          <p>Calcula ancho, alto y relación de aspecto simplificada de una imagen desde su URL.</p>
+          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+        </span>
+      </button>
+
+      <button class="card" data-key="ej7" data-title="Ejercicio 07 · Invertir una cadena">
+        <span class="card-top"></span>
+        <span class="card-content">
+          <span class="exercise-number">Ejercicio 07</span>
+          <h3>Invertir cadena</h3>
+          <p>Ingresa una frase y obtén la cadena invertida carácter por carácter.</p>
+          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+        </span>
+      </button>
+
+      <button class="card" data-key="ej8" data-title="Ejercicio 08 · Contador de palabras">
+        <span class="card-top"></span>
+        <span class="card-content">
+          <span class="exercise-number">Ejercicio 08</span>
+          <h3>Contador de palabras</h3>
+          <p>Analiza un texto y cuenta cuántas veces se repite cada palabra.</p>
+          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+        </span>
+      </button>
+
+      <button class="card" data-key="ej80" data-title="Ejercicio 80 · Cuenta atrás">
+        <span class="card-top"></span>
+        <span class="card-content">
+          <span class="exercise-number">Ejercicio 80</span>
+          <h3>Cuenta atrás</h3>
+          <p>Ejecuta un temporizador regresivo desde un número inicial con intervalo en segundos.</p>
+          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+        </span>
+      </button>
+
+      <button class="card" data-key="ej9" data-title="Ejercicio 09 · Conversor de Decimal a Binario">
+        <span class="card-top"></span>
+        <span class="card-content">
+          <span class="exercise-number">Ejercicio 09</span>
+          <h3>Decimal a Binario</h3>
+          <p>Convierte números enteros positivos de decimal a binario mediante divisiones entre 2.</p>
+          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+        </span>
+      </button>
+
+      <button class="card" data-key="ej10" data-title="Ejercicio 10 · Traductor de Código Morse">
+        <span class="card-top"></span>
+        <span class="card-content">
+          <span class="exercise-number">Ejercicio 10</span>
+          <h3>Traductor Morse</h3>
+          <p>Detecta automáticamente texto o código Morse y realiza la conversión.</p>
+          <span class="card-footer"><span>Abrir y probar</span><span class="arrow">→</span></span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <strong>Academia de Lógica</strong>
+    <span>Un espacio para practicar y fortalecer el razonamiento lógico.</span>
+  </div>
+</footer>
+
+<div class="modal" id="exerciseModal" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Ejercicio</div>
+      <div class="modal-actions">
+        <a class="button button-primary" id="openNewTab" href="#" target="_blank" rel="noopener">
+          Abrir aparte ↗
+        </a>
+        <button class="icon-button" id="closeModal" type="button">×</button>
+      </div>
+    </div>
+
+    <iframe class="exercise-frame" id="exerciseFrame" title="Ejercicio interactivo"></iframe>
+
+    <div class="modal-help">
+      Interactúa directamente con el programa en esta ventana o ábrelo en una pestaña aparte.
+    </div>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("exerciseModal");
+const frame = document.getElementById("exerciseFrame");
+const modalTitle = document.getElementById("modalTitle");
+const openNewTab = document.getElementById("openNewTab");
+const closeButton = document.getElementById("closeModal");
+
+const CSS_EJERCICIO = [
+  "* { box-sizing: border-box; }",
+  "body { margin: 0; padding: 28px; font-family: Inter, 'Segoe UI', Arial, sans-serif; background: #080c16; color: #f4f7ff; }",
+  ".box { max-width: 660px; margin: 0 auto; padding: 26px; border-radius: 16px; background: #111a2d; border: 1px solid rgba(148,163,184,.22); box-shadow: 0 20px 50px rgba(0,0,0,.35); }",
+  "h2 { margin: 0 0 8px; color: #28d7e5; font-size: 22px; }",
+  ".desc { margin: 0 0 18px; color: #9aa8bf; font-size: 14px; line-height: 1.5; }",
+  "label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #cbd5e1; }",
+  "input, textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(148,163,184,.3); background: #080c16; color: #ffffff; font-family: inherit; font-size: 14px; margin-bottom: 14px; }",
+  "textarea { min-height: 96px; resize: vertical; }",
+  ".row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }",
+  "button { padding: 12px 20px; border: 0; border-radius: 10px; background: linear-gradient(100deg, #4778ff, #765cff); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }",
+  ".resultado { margin-top: 20px; padding: 16px; border-radius: 12px; background: #0d1525; border: 1px solid rgba(71,120,255,.35); display: none; line-height: 1.6; }",
+  ".resultado p { margin: 6px 0; }",
+  ".badge { display: inline-block; padding: 3px 9px; border-radius: 6px; background: rgba(40,215,229,.15); color: #28d7e5; font-size: 12px; font-weight: 700; margin-bottom: 8px; }",
+  ".contador-num { font-size: 46px; font-weight: 900; color: #28d7e5; text-align: center; margin: 10px 0; }",
+  "ul { margin: 8px 0 0; padding-left: 20px; }",
+  "li { margin: 4px 0; }",
+  "code { background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; }"
+].join("\n");
+
+function escaparHTML(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function armarHTML(titulo, cuerpo) {
+  return "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>" +
+    escaparHTML(titulo) +
+    "</title><style>" +
+    CSS_EJERCICIO +
+    "</style></head><body>" +
+    cuerpo +
+    "</body></html>";
+}
+
+function renderizarEjercicioEnFrame(key) {
+  const doc = frame.contentDocument || frame.contentWindow.document;
+
+  if (key === "ej6") {
+    doc.open();
+    doc.write(armarHTML(
+      "Ejercicio 06 · Aspect Ratio",
+      "<div class='box'>" +
+        "<h2>Calculadora de Aspect Ratio</h2>" +
+        "<p class='desc'>Ingresa la URL de una imagen para obtener su ancho, alto y relación de aspecto simplificada.</p>" +
+        "<label for='urlImg'>URL de la imagen:</label>" +
+        "<input type='url' id='urlImg' placeholder='https://ejemplo.com/imagen.jpg'>" +
+        "<button id='btnCalc'>Calcular Aspect Ratio</button>" +
+        "<div class='resultado' id='res'></div>" +
+      "</div>"
+    ));
+    doc.close();
+
+    function gcd(a, b) {
+      while (b !== 0) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a;
+    }
+
+    doc.getElementById("btnCalc").addEventListener("click", function () {
+      const url = doc.getElementById("urlImg").value.trim();
+      const caja = doc.getElementById("res");
+      caja.style.display = "block";
+      if (!url) {
+        caja.innerHTML = "<p style='color:#ff6b6b;'>Por favor ingresa una URL válida.</p>";
+        return;
+      }
+      caja.innerHTML = "<p>Cargando imagen...</p>";
+      const img = new Image();
+      img.onload = function () {
+        const ancho = img.naturalWidth;
+        const alto = img.naturalHeight;
+        const div = gcd(ancho, alto);
+        caja.innerHTML =
+          "<p><strong>Ancho:</strong> " + ancho + " píxeles</p>" +
+          "<p><strong>Alto:</strong> " + alto + " píxeles</p>" +
+          "<p><strong>Aspect Ratio:</strong> " + Math.floor(ancho / div) + ":" + Math.floor(alto / div) + "</p>";
+      };
+      img.onerror = function () {
+        caja.innerHTML = "<p style='color:#ff6b6b;'>Error: No se pudo cargar la imagen desde esa URL.</p>";
+      };
+      img.src = url;
+    });
+    return;
+  }
+
+  if (key === "ej7") {
+    doc.open();
+    doc.write(armarHTML(
+      "Ejercicio 07 · Invertir cadena",
+      "<div class='box'>" +
+        "<h2>Programa para Invertir una Cadena</h2>" +
+        "<p class='desc'>Recorre la frase desde el último carácter hasta el primero.</p>" +
+        "<label for='txtInv'>Ingresa una frase:</label>" +
+        "<input type='text' id='txtInv' placeholder='Escribe aquí tu frase...'>" +
+        "<button id='btnInv'>Invertir cadena</button>" +
+        "<div class='resultado' id='res'></div>" +
+      "</div>"
+    ));
+    doc.close();
+
+    doc.getElementById("btnInv").addEventListener("click", function () {
+      const texto = doc.getElementById("txtInv").value;
+      const caja = doc.getElementById("res");
+      caja.style.display = "block";
+      if (!texto) {
+        caja.innerHTML = "<p style='color:#ff6b6b;'>Ingresa una frase.</p>";
+        return;
+      }
+      let invertida = "";
+      for (let i = texto.length - 1; i >= 0; i--) {
+        invertida += texto[i];
+      }
+      caja.innerHTML =
+        "<p><strong>Cadena original:</strong> " + escaparHTML(texto) + "</p>" +
+        "<p><strong>Cadena invertida:</strong> " + escaparHTML(invertida) + "</p>";
+    });
+    return;
+  }
+
+  if (key === "ej8") {
+    doc.open();
+    doc.write(armarHTML(
+      "Ejercicio 08 · Contador de palabras",
+      "<div class='box'>" +
+        "<h2>Contador de Palabras</h2>" +
+        "<p class='desc'>Separa cada palabra y cuenta cuántas veces aparece en el texto.</p>" +
+        "<label for='txtCont'>Ingresa un texto:</label>" +
+        "<textarea id='txtCont' placeholder='Escribe un texto aquí...'></textarea>" +
+        "<button id='btnCont'>Contar palabras</button>" +
+        "<div class='resultado' id='res'></div>" +
+      "</div>"
+    ));
+    doc.close();
+
+    function esLetraONumero(c) {
+      const code = c.charCodeAt(0);
+      const esMayus = code >= 65 && code <= 90;
+      const esMinus = code >= 97 && code <= 122;
+      const esDigito = code >= 48 && code <= 57;
+      const esAcento = "áéíóúüñÁÉÍÓÚÜÑ".indexOf(c) !== -1;
+      return esMayus || esMinus || esDigito || esAcento;
+    }
+
+    doc.getElementById("btnCont").addEventListener("click", function () {
+      const texto = doc.getElementById("txtCont").value;
+      const caja = doc.getElementById("res");
+      caja.style.display = "block";
+
+      const palabras = [];
+      let actual = "";
+      for (let i = 0; i < texto.length; i++) {
+        const c = texto[i];
+        if (esLetraONumero(c)) {
+          actual += c.toLowerCase();
+        } else if (actual !== "") {
+          palabras.push(actual);
+          actual = "";
+        }
+      }
+      if (actual !== "") {
+        palabras.push(actual);
+      }
+
+      if (palabras.length === 0) {
+        caja.innerHTML = "<p style='color:#ff6b6b;'>No se encontraron palabras.</p>";
+        return;
+      }
+
+      const conteos = [];
+      for (let i = 0; i < palabras.length; i++) {
+        const p = palabras[i];
+        let hallada = false;
+        for (let j = 0; j < conteos.length; j++) {
+          if (conteos[j][0] === p) {
+            conteos[j][1] += 1;
+            hallada = true;
+            break;
+          }
+        }
+        if (!hallada) {
+          conteos.push([p, 1]);
+        }
+      }
+
+      let html = "<p><strong>--- RECUENTO DE PALABRAS ---</strong></p><ul>";
+      for (let k = 0; k < conteos.length; k++) {
+        html += "<li><strong>" + escaparHTML(conteos[k][0]) + "</strong> : " + conteos[k][1] + " veces</li>";
+      }
+      html += "</ul>";
+      caja.innerHTML = html;
+    });
+    return;
+  }
+
+  if (key === "ej80") {
+    doc.open();
+    doc.write(armarHTML(
+      "Ejercicio 80 · Cuenta atrás",
+      "<div class='box'>" +
+        "<h2>Cuenta Atrás</h2>" +
+        "<p class='desc'>Valida enteros positivos e inicia la cuenta regresiva.</p>" +
+        "<div class='row'>" +
+          "<div><label for='numIni'>Número inicial:</label><input type='number' id='numIni' min='1' step='1' placeholder='Ej. 5'></div>" +
+          "<div><label for='numSeg'>Segundos por paso:</label><input type='number' id='numSeg' min='1' step='1' placeholder='Ej. 1'></div>" +
+        "</div>" +
+        "<button id='btnCuenta'>Iniciar cuenta atrás</button>" +
+        "<div class='resultado' id='res'></div>" +
+      "</div>"
+    ));
+    doc.close();
+
+    let timer = null;
+    doc.getElementById("btnCuenta").addEventListener("click", function () {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      const v1 = doc.getElementById("numIni").value.trim();
+      const v2 = doc.getElementById("numSeg").value.trim();
+      const caja = doc.getElementById("res");
+      caja.style.display
