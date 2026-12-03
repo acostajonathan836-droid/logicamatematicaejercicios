@@ -1,0 +1,110 @@
+
+# Diccionario del codigo Morse
+morse = {
+    "A": ".-", "B": "-...", "C": "-.-.", "D": "-..",
+    "E": ".", "F": "..-.", "G": "--.", "H": "....",
+    "I": "..", "J": ".---", "K": "-.-", "L": ".-..",
+    "M": "--", "N": "-.", "O": "---", "P": ".--.",
+    "Q": "--.-", "R": ".-.", "S": "...", "T": "-",
+    "U": "..-", "V": "...-", "W": ".--", "X": "-..-",
+    "Y": "-.--", "Z": "--..",
+
+    "0": "-----", "1": ".----", "2": "..---",
+    "3": "...--", "4": "....-", "5": ".....",
+    "6": "-....", "7": "--...", "8": "---..",
+    "9": "----.",
+
+    ".": ".-.-.-", ",": "--..--", "?": "..--..",
+    "'": ".----.", "-": "-....-", "/": "-..-.",
+    "(": "-.--.", ")": "-.--.-", '"': ".-..-.",
+    "=": "-...-", "+": ".-.-.", ":": "---...",
+    ";": "-.-.-.", "!": "-.-.--", "&": ".-..."
+}
+
+# Invertir el diccionario para decodificar Morse
+texto_morse = {}
+
+for letra in morse:
+    codigo = morse[letra]
+    texto_morse[codigo] = letra
+
+
+# Funcion para convertir texto a Morse
+def convertir_a_morse(texto):
+    resultado = ""
+
+    for palabra in texto.upper().split(" "):
+        letras = []
+
+        for letra in palabra:
+            if letra in morse:
+                letras.append(morse[letra])
+            elif letra == "Ñ":
+                letras.append("--.--")
+            else:
+                letras.append("?")
+
+        resultado += " ".join(letras) + "  "
+
+    return resultado.strip()
+
+
+# Funcion para convertir Morse a texto
+def convertir_a_texto(codigo):
+    resultado = ""
+
+    palabras = codigo.strip().split("  ")
+
+    for palabra in palabras:
+        letras = palabra.split(" ")
+
+        for letra in letras:
+            if letra == "":
+                continue
+
+            if letra in texto_morse:
+                resultado += texto_morse[letra]
+            elif letra == "--.--":
+                resultado += "Ñ"
+            else:
+                resultado += "?"
+
+        resultado += " "
+
+    return resultado.strip()
+
+
+# Funcion para detectar automaticamente el tipo
+def detectar_y_convertir(entrada):
+
+    es_morse = True
+
+    for caracter in entrada:
+        if caracter not in ".-— ":
+            es_morse = False
+            break
+
+    if es_morse and any(c in ".-—" for c in entrada):
+        # Aceptar raya larga como raya normal
+        entrada = entrada.replace("—", "-")
+        print("\nTipo detectado: Codigo Morse")
+        print("Texto convertido:", convertir_a_texto(entrada))
+
+    else:
+        print("\nTipo detectado: Texto")
+        print("Codigo Morse:", convertir_a_morse(entrada))
+
+
+# Funcion principal
+def main():
+    print("================================")
+    print("      TRADUCTOR DE MORSE")
+    print("================================")
+
+    entrada = input("Escribe un texto o codigo Morse: ")
+
+    detectar_y_convertir(entrada)
+
+
+if __name__ == "__main__":
+    main()
